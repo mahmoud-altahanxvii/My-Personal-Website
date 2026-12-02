@@ -1,40 +1,89 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my Personal website</title>
-    <link rel="stylesheet" href="styles/style.css" />
-    <link rel="stylesheet" href="styles/accessibility.css" />
-    <link rel="icon" type="image/x-icon" href="Imgs/logo.svg" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mahmoud Altahan — Projects & Hack Club</title>
+    <meta name="description" content="Play Shadow Swap, explore Mahmoud Altahan’s web experiments, and see his Hack Club projects and events.">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/accessibility.css">
+    <link rel="icon" type="image/svg+xml" href="Imgs/logo.svg">
   </head>
-  <body>
+  <body class="portfolio">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header><h1>My Personal Website</h1></header>
-    <main id="main" class="container" tabindex="-1">
-      <p class="aboutMe">
-        Hi i am Mahmoud,have always been interested in web development,and this
-        is my personal website where I will be sharing stuff i have made, which
-        is just a mix of games and little things which i thought would be funny
-        if its true.
-      </p>
-      <h2>Some of my work</h2>
-      <ul>
-        <li><a href="Shadow-Swap.html">Shadow Swap-Game</a></li>
-        <li><a href="reverseGoogle.html">Chaotic google</a></li>
-        <li><a href="dumbGoogle.html">Dumb Google</a></li>
-      </ul>
-      <h2>Workshops and hackathons</h2>
-      <ul>
-        <li>
-          <a href="https://counterspell.hackclub.com/">Counterspell</a>
-        </li>
-        <li><a href="https://swirl.hackclub.com/">Swirl Workshop</a></li>
-        <li><a href="https://scrapyard.hackclub.com/">Scrapyard</a></li>
-        <li><a href="https://daydream.hackclub.com/">Daydream</a></li>
-        <li><a href="https://alexandria.party/">Replay alexandria</a></li>
-      </ul>
-      <p>Actually i volunteered at Daydream as a Godot mentor</p>
+    <header class="site-header wrap">
+      <a class="site-name" href="index.html" aria-current="page">Mahmoud Altahan</a>
+      <nav aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#events">Events</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap" tabindex="-1">
+      <div class="intro">
+        <h1>My little corner<br class="intro-break"> of the web<span class="accent">.</span></h1>
+        <p>Hi, I’m Mahmoud. This is where I share the games and little web experiments I’ve made.</p>
+      </div>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <article class="featured project">
+          <img class="featured-art" src="Imgs/ss1 better.jpg" width="1920" height="1080" alt="Shadow Swap’s pixel character jumping between platforms in a green level">
+          <div class="featured-copy">
+            <ul class="tags" aria-label="Project tags">
+              <li>Godot</li>
+              <li>Platformer</li>
+            </ul>
+            <h3><a class="project-link" href="Shadow-Swap.html">Shadow Swap</a></h3>
+            <p>Collect pineapples and stomp mushrooms in a pixel-art platformer.</p>
+          </div>
+        </article>
+        <div class="project-pair">
+          <article class="project">
+            <ul class="tags" aria-label="Project tags">
+              <li>Web toy</li>
+              <li>Scrapyard</li>
+            </ul>
+            <h3><a class="project-link" href="reverseGoogle.html">Reverse Google</a></h3>
+            <p>A colorful search parody with results you won’t see coming.</p>
+          </article>
+          <article class="project">
+            <ul class="tags" aria-label="Project tags">
+              <li>Web toy</li>
+              <li>Scrapyard</li>
+            </ul>
+            <h3><a class="project-link" href="dumbGoogle.html">Dumb Google</a></h3>
+            <p>A search parody that gives you the same answer for every query.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="events" class="events-section" aria-labelledby="events-title">
+        <div>
+          <h2 id="events-title">Hack Club &amp; events</h2>
+          <p>Workshops and hackathons I’ve attended.</p>
+        </div>
+        <ul class="events">
+          <li><a href="https://daydream.hackclub.com/">Daydream</a><span>Godot mentor · Volunteer</span><!-- TODO: confirm year --></li>
+          <li><a href="https://alexandria.party/">Replay Alexandria</a><span>Attendee</span><!-- TODO: confirm year and any other role --></li>
+          <li><a href="https://scrapyard.hackclub.com/">Scrapyard</a><span>Attendee</span><!-- TODO: confirm year and any other role --></li>
+          <li><a href="https://swirl.hackclub.com/">Swirl Workshop</a><span>Attendee</span><!-- TODO: confirm year and any other role --></li>
+          <li><a href="https://counterspell.hackclub.com/">Counterspell</a><span>Attendee</span><!-- TODO: confirm year and any other role --></li>
+        </ul>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <p>I’ve always been interested in web development. This is where I share what I make.</p>
+        <p><a class="action" href="https://github.com/mahmoud-altahanxvii">Find me on GitHub</a></p>
+        <!-- TODO: add a preferred contact method if desired. -->
+      </section>
     </main>
+
+    <footer class="site-footer wrap">
+      <p>Made by Mahmoud Altahan</p>
+      <a class="action" href="#main">Back to top</a>
+    </footer>
   </body>
 </html>

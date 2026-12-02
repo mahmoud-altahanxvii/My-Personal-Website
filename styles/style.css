@@ -1,43 +1,213 @@
 body {
-  background-color: #02050e;
-  font-family: "Comic Sans MS", cursive, sans-serif;
-}
-p {
-  font-family: "Comic Sans MS", cursive, sans-serif;
+  margin: 0;
+  background: #02050e;
   color: #e2e8f0;
-  font-size: 1em;
-}
-h1 {
-  font-size: 2em;
-  color: #e2e8f0;
-  text-align: center;
-}
-.container {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 20px;
-  background-color: #0b1123;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-a {
-  color: #00f0ff;
-  text-decoration: none;
-}
-a:hover {
-  color: #38bdf8;
-  transition: color 0.3s ease-out;
-}
-::selection {
-  background: #ff007f;
-  color: #02050e;
-}
-li {
-  color: #45c7ff;
+  font: 1rem/1.6 "Space Grotesk", "Trebuchet MS", sans-serif;
 }
 
-.listTitle {
-  font-weight: bold;
-  color: #e2e8f0;
+a { color: #00f0ff; }
+
+.wrap {
+  width: min(calc(100% - 2 * clamp(1rem, 5vw, 4rem)), 70rem);
+  margin-inline: auto;
 }
-h2 { color: #e2e8f0; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.8rem, 7.8vw, 5.9rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.15rem); }
+h3 { font-size: clamp(1.65rem, 3vw, 2.6rem); }
+
+p {
+  max-width: 65ch;
+  margin: .65rem 0 0;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 1.5rem;
+  border-bottom: 1px solid #38bdf8;
+}
+
+.site-header {
+  padding-block: .65rem;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.8rem, 3vw, 2rem);
+}
+
+.site-header a,
+.action,
+.events a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.site-header a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.site-name {
+  font-size: 1.125rem;
+}
+
+.intro {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.intro p {
+  max-width: 42ch;
+  margin-top: 1rem;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+}
+
+.intro-break { display: none; }
+
+.accent {
+  color: #00f0ff;
+}
+
+#projects > h2 {
+  margin-bottom: 1.2rem;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  border: 1px solid #38bdf8;
+  border-radius: 14px;
+  background: #0b1123;
+}
+
+.featured-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13px 0 0 13px;
+}
+
+.featured-copy {
+  padding: clamp(1.2rem, 4vw, 2.75rem);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration-thickness: .055em;
+}
+
+.project-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.project-pair article {
+  border-block-start: 1px solid #38bdf8;
+  padding-block: 1.2rem;
+}
+
+.tags,
+.events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+  margin-bottom: .55rem;
+}
+
+.tags li {
+  border: 1px solid #38bdf8;
+  border-radius: 999px;
+  padding: .12rem .65rem;
+  font-size: .875rem;
+}
+
+.events-section,
+.about-section {
+  border-block-start: 1px solid #38bdf8;
+  margin-block-start: clamp(2.5rem, 8vw, 5.5rem);
+  padding-block-start: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.events-section {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem clamp(1.5rem, 4vw, 3rem);
+}
+
+.events li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  padding-block: .18rem;
+  border-block-end: 1px solid #38bdf8;
+}
+
+.events a {
+  font-weight: 600;
+}
+
+.site-footer {
+  margin-top: clamp(2.5rem, 8vw, 5.5rem);
+  padding-block: 1rem;
+  border-block: 1px solid #38bdf8 0;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 43rem) {
+  .featured,
+  .events-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-art {
+    border-radius: 13px 13px 0 0;
+  }
+}
+
+@media (max-width: 34rem) {
+  .project-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+  }
+
+  .intro-break {
+    display: initial;
+  }
+}
