@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="styles/accessibility.css">
     <link rel="stylesheet" href="styles/Shadow.css">
     <link rel="icon" type="image/svg+xml" href="Imgs/logo (3).svg">
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+          imagesrcset="Imgs/shadow-level-1-384.webp 384w, Imgs/shadow-level-1-688.webp 688w, Imgs/shadow-level-1-1376.webp 1376w"
+          imagesizes="(max-width: 45rem) calc(100vw - 2rem), 688px">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -28,15 +31,33 @@
       <h2>Game screenshots</h2>
       <div class="gallery">
         <figure>
-          <img src="Imgs/ss1 better.jpg" width="1920" height="1080" alt="Floating platforms against a green checkerboard sky">
+          <picture>
+            <source type="image/webp"
+                    srcset="Imgs/shadow-level-1-384.webp 384w, Imgs/shadow-level-1-688.webp 688w, Imgs/shadow-level-1-1376.webp 1376w"
+                    sizes="(max-width: 45rem) calc(100vw - 2rem), 688px">
+            <img src="Imgs/shadow-level-1.jpg" width="688" height="387"
+                 fetchpriority="high" alt="Floating platforms against a green checkerboard sky">
+          </picture>
           <figcaption>The first level.</figcaption>
         </figure>
         <figure>
-          <img src="Imgs/ss1.jpg" width="1908" height="1080" alt="The character above a mushroom in a level with orange zigzags">
+          <picture>
+            <source type="image/webp"
+                    srcset="Imgs/shadow-level-2-688.webp 688w, Imgs/shadow-level-2-1376.webp 1376w"
+                    sizes="(max-width: 45rem) calc(100vw - 2rem), 688px">
+            <img src="Imgs/shadow-level-2.jpg" width="688" height="389"
+                 loading="lazy" decoding="async" alt="The character above a mushroom in a level with orange zigzags">
+          </picture>
           <figcaption>The second level is way more satisfying (for me, tbh).</figcaption>
         </figure>
         <figure>
-          <img src="Imgs/ss2 better.jpg" width="1920" height="1080" alt="Long pink corridors with sparks and rows of small platforms">
+          <picture>
+            <source type="image/webp"
+                    srcset="Imgs/shadow-level-3-688.webp 688w, Imgs/shadow-level-3-1376.webp 1376w"
+                    sizes="(max-width: 45rem) calc(100vw - 2rem), 688px">
+            <img src="Imgs/shadow-level-3.jpg" width="688" height="387"
+                 loading="lazy" decoding="async" alt="Long pink corridors with sparks and rows of small platforms">
+          </picture>
           <figcaption>The third and last level is the longest one. Loooong :P</figcaption>
         </figure>
       </div>
