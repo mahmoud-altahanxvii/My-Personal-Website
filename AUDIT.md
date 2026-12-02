@@ -4,6 +4,22 @@ Baseline uses the original working tree, including Mahmoud’s local copy edits.
 
 ## A. Impeccable critique and accessibility audit
 
+The baseline critique used a single review context with a rendered Chromium inspection and the Impeccable detector. Independent critique assessments were omitted. The dark page reads as a personal link list, with limited visual distinction for the projects themselves. Its casual voice, clear overall purpose, and direct links are worth preserving. Recruiters and peers have to open projects to understand what they do, while event organizers have to read past the full list to find the mentoring role.
+
+| Baseline usability heuristic | Score | Next improvement |
+| --- | ---: | --- |
+| Visibility of system status | 3/4 | Keep project names consistent across links, titles, and destination headings. |
+| Match with users’ language | 2/4 | Name what each toy does in a short description. |
+| User control and freedom | 2/4 | Add skip navigation and explicit return links. |
+| Consistency and standards | 2/4 | Use consistent action labels, underlines, and landmarks. |
+| Error prevention | 2/4 | Increase the space available to tap neighboring links. |
+| Recognition rather than recall | 2/4 | Put descriptions and tags beside the projects they identify. |
+| Flexibility and efficiency | n/a | A short public portfolio has no repeated expert workflow. |
+| Aesthetic and minimalist design | 2/4 | Separate work, events, and the introduction with a clear hierarchy. |
+| Error recognition and recovery | n/a | The homepage has no input or mutable state. |
+| Help and documentation | n/a | The portfolio’s expected actions are ordinary links. |
+| **Total** | **15/28** | |
+
 | Severity | Finding and evidence | Fix |
 | --- | --- | --- |
 | P1 | The home page has a single H1, no H2s, header, main, nav, footer, or skip link. Two lists have direct `p` children (`index.html:10–35`). Lighthouse flagged both lists and the missing main landmark. | Use native landmarks, an H1 followed by section and project headings, valid lists, and a focusable main skip target. |
@@ -57,10 +73,38 @@ The three detail pages are static project writeups. Input, touch gestures, game 
 - **P2.** Homepage has no content images, project thumbnail, or social artwork (`index.html:8–36`). Reuse the available game screenshot, create a favicon set and a 1200×630 social card, and collect real screenshots for the two external toys when available.
 - **P3.** The already compact SVGs have an unused `xlink` namespace and repeated gradient scaffolding (`Imgs/logo*.svg:1`). They are all referenced. Use a compact favicon mark for the redesign and keep legacy paths valid. The 32px sprite is intentionally pixel art and only 737 bytes. The baseline has no GIF, video, or downloadable fonts.
 
-## E. Mobile Lighthouse baseline
+## E. Mobile Lighthouse before and after
 
 | Build | Performance | Accessibility | Best Practices | SEO |
 | --- | ---: | ---: | ---: | ---: |
+| Before, Lighthouse CLI 12.8.2 | 100 | 82 | 100 | 90 |
+| After, Lighthouse CLI 12.8.2 | 100 | 100 | 100 | 100 |
 | Before, Chrome DevTools mobile navigation | tool omits | 79 | 100 | 90 |
 
-The DevTools Lighthouse integration omits Performance. Its failures were `landmark-one-main`, `list`, `target-size`, and `meta-description`. Full CLI results are recorded with the final verification if available.
+The comparable CLI runs used the default mobile profile and a local server with the GitHub Pages subpath. The baseline was measured on a saved copy of the original working tree after the initial CLI install finished. The separate DevTools run flagged `landmark-one-main`, `list`, `target-size`, and `meta-description`.
+
+Measured LCP went from 0.91 s for the baseline text to 1.52 s for the redesigned page, with a prioritized project screenshot. FCP went from 0.76 s to 0.92 s. Final CLS was 0. An intermediate run exposed late layout movement. Reserving the image frame’s aspect ratio and preloading the two local fonts brought the final mobile Performance score back to 100. Critical CSS stays in stylesheets.
+
+## F. Final browser verification
+
+- Chromium checked all four pages at **320, 768, 1280, and 1440px** in both color schemes. No horizontal overflow or browser console errors. The homepage screenshots and all gallery images decoded. Visual captures at 320, 768, and 1280px were reviewed.
+- The first Tab revealed the skip link, Enter focused main, and subsequent Tabs reached every content link. The keyboard opened Shadow Swap from the homepage with JavaScript disabled. All three projects remained readable with JavaScript disabled. At 320px emulated touch, tapping opened each project and returned home. Standalone controls met 44×44px, and project links had zero transition duration with reduced motion enabled.
+- The root, explicit `index.html`, and all three project URLs returned HTTP 200 locally. Same-page fragment targets exist. The three original external demo landing URLs returned HTTP 200. Replay Alexandria’s retained domain now shows the current edition, so the specific edition Mahmoud attended remains a TODO.
+- The 688px WebP variants total approximately 57.5 kB across the three levels, down from approximately 573 kB for the three original JPEGs. The homepage selected the 1376px variant at 2× desktop density. Forcing an unsupported source type loaded the lead JPEG fallback. Original asset URLs remain available. The sprite remains a 737-byte PNG, the 1200×630 social JPEG is about 57 kB, and the local fonts total about 60 kB.
+- `npx impeccable detect .` and `npx impeccable detect http://127.0.0.1:8767/My-Personal-Website/` both exited 0 with no findings. The source scan still applies regex-only rules to CSS, so the rendered check and browser contrast measurements cover the computed styles.
+
+### WCAG contrast after the redesign
+
+| Text or focus color | Light paper | Light panel | Dark paper | Dark panel |
+| --- | ---: | ---: | ---: | ---: |
+| Body and headings | 13.32:1 | 14.52:1 | 15.41:1 | 13.43:1 |
+| Secondary text and captions | 6.58:1 | 7.17:1 | 10.29:1 | 8.97:1 |
+| Green links, focus indicators, and headline accent | 7.25:1 | 7.90:1 | 11.89:1 | 10.36:1 |
+
+Selection foreground/background contrast is 7.90:1 in light mode and 11.89:1 in dark mode. The browser check of rendered text found minimum measured ratios of 6.58:1 in light and 10.29:1 in dark. Rules and tag outlines are decorative.
+
+### Owner input
+
+- Confirm the year or edition of Daydream, Replay Alexandria, Scrapyard, Swirl Workshop, and Counterspell, plus any event roles beyond those listed. The event entries contain explicit source TODOs.
+- Supply a preferred public contact method if it should appear alongside GitHub. Screenshots for the two external toys can be added if desired.
+- The Impeccable hook is installed and installer consent was accepted. Codex requires owner approval in `/hooks`. The detector was run directly for this redesign.

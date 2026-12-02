@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T22:55:41.381Z",
+  "title": "Design System: Mahmoud Altahan",
+  "extensions": {
+    "motion": [
+      {
+        "name": "project underline",
+        "value": "160ms ease-out",
+        "purpose": "Moves the underline on hover or keyboard focus when reduced motion is off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack project pair",
+        "value": "34rem"
+      },
+      {
+        "name": "stack featured project and events",
+        "value": "43rem"
+      },
+      {
+        "name": "split intro",
+        "value": "68rem"
+      }
+    ]
+  },
+  "narrative": {
+    "northStar": "Lead with working projects",
+    "overview": "The first Shadow Swap level supplies the image and the green palette. Young Serif headings and Mahmoud’s casual copy frame the project descriptions and Hack Club notes."
+  }
+}

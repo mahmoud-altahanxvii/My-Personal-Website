@@ -1,40 +1,40 @@
 @font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-latin-600.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "Young Serif";
+  src: url("../fonts/young-serif-latin.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+  font-family: "Chivo";
+  src: url("../fonts/chivo-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
 
 :root {
   color-scheme: light;
-  --paper: #f5f1e8;
-  --surface: #fffaf0;
-  --ink: #241d19;
-  --muted: #5e4d42;
-  --accent: #963923;
-  --on-accent: #fffaf0;
-  --rule: #cebcad;
-  --display: "Fraunces", Georgia, serif;
-  --body: "Space Grotesk", "Trebuchet MS", sans-serif;
+  --paper: #edf2eb;
+  --surface: #f9fbf7;
+  --ink: #1d291f;
+  --muted: #455a49;
+  --accent: #28583d;
+  --on-accent: #f9fbf7;
+  --rule: #bac7b9;
+  --display: "Young Serif", Georgia, serif;
+  --body: "Chivo", "Trebuchet MS", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --paper: #191512;
-    --surface: #241d18;
-    --ink: #f8eee1;
-    --muted: #d2bdae;
-    --accent: #ffa784;
-    --on-accent: #191512;
-    --rule: #564439;
+    --paper: #141e17;
+    --surface: #1e2a21;
+    --ink: #eef5ed;
+    --muted: #bdcdbd;
+    --accent: #a5e6b6;
+    --on-accent: #141e17;
+    --rule: #455c49;
   }
 }
 
@@ -91,7 +91,7 @@ a:hover {
 .detail h1,
 .detail h2 {
   margin: 0;
-  font: 600 clamp(2.5rem, 6vw, 4.5rem)/1.1 var(--display);
+  font: 400 clamp(2.5rem, 6vw, 4.5rem)/1.1 var(--display);
   letter-spacing: -.03em;
   text-wrap: balance;
 }
