@@ -1,14 +1,66 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f1e8;
+  --surface: #fffaf0;
+  --ink: #241d19;
+  --muted: #5e4d42;
+  --accent: #963923;
+  --on-accent: #fffaf0;
+  --rule: #cebcad;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Space Grotesk", "Trebuchet MS", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #191512;
+    --surface: #241d18;
+    --ink: #f8eee1;
+    --muted: #d2bdae;
+    --accent: #ffa784;
+    --on-accent: #191512;
+    --rule: #564439;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--body);
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .22em;
+}
+
+a:hover {
+  text-decoration-thickness: .14em;
+}
+
 :focus-visible {
-  outline: 3px solid #00f0ff;
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .skip-link {
   position: fixed;
-  z-index: 1;
+  z-index: 2;
   inset: .5rem auto auto .5rem;
-  padding: .75rem 1rem;
-  background: #02050e;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-inline: 1rem;
+  background: var(--surface);
   transform: translateY(-200%);
 }
 
@@ -16,21 +68,31 @@
   transform: none;
 }
 
-body a {
-  text-decoration: underline;
-  text-underline-offset: .2em;
+.detail {
+  width: min(calc(100% - 2rem), 43rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 6vw, 4rem);
 }
 
-li > a,
-.home a,
-.home-link {
+.detail h1,
+.detail h2 {
+  margin: 0;
+  font: 600 clamp(2.5rem, 6vw, 4.5rem)/1.1 var(--display);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.detail h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.detail p {
+  max-width: 65ch;
+}
+
+.detail .action {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body a:hover {
-    transition: none;
-  }
+  min-width: 44px;
 }
