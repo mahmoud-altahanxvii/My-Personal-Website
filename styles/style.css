@@ -73,6 +73,12 @@ p {
   font-size: clamp(1.0625rem, 2vw, 1.25rem);
 }
 
+.intro .mentor-note {
+  margin-top: .6rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
 .intro-break { display: none; }
 
 .accent {
