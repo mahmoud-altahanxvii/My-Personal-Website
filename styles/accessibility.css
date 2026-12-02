@@ -1,0 +1,36 @@
+:focus-visible {
+  outline: 3px solid #00f0ff;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  inset: .5rem auto auto .5rem;
+  padding: .75rem 1rem;
+  background: #02050e;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+body a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+li > a,
+.home a,
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body a:hover {
+    transition: none;
+  }
+}

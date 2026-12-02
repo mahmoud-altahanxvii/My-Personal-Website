@@ -70,3 +70,13 @@ a:hover {
   align-items: center;
   justify-content: center;
 }
+.screenShotAlbum {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.screenShotAlbum img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left;
+}
