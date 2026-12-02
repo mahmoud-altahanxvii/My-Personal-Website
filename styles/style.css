@@ -98,6 +98,10 @@ p {
   background: var(--surface);
 }
 
+.featured-media {
+  min-width: 0;
+}
+
 .featured-art {
   display: block;
   width: 100%;
@@ -115,6 +119,17 @@ p {
   min-height: 44px;
   min-width: 44px;
   text-decoration-thickness: .055em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-link {
+    transition: text-underline-offset 160ms ease-out;
+  }
+
+  .project-link:hover,
+  .project-link:focus-visible {
+    text-underline-offset: .34em;
+  }
 }
 
 .project-pair {
@@ -186,6 +201,10 @@ p {
 
 .site-footer p {
   margin: 0;
+}
+
+main > section {
+  scroll-margin-top: 1rem;
 }
 
 @media (max-width: 43rem) {
