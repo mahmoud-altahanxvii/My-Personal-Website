@@ -380,6 +380,16 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.6rem); }
     font-weight: 600;
   }
 
+  .event-details {
+    display: grid;
+    padding-block-end: .3rem;
+  }
+
+  .event-details small {
+    color: var(--muted);
+    font-size: .875rem;
+  }
+
   .site-footer {
     margin-top: clamp(2.5rem, 8vw, 5.5rem);
     padding-block: 1rem;
