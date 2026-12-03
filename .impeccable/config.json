@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T00:04:13.377Z",
+        "reason": "User confirmed the homepage neon terminal look and limited glow. Contrast and motion are verified independently."
+      }
+    ]
+  }
+}

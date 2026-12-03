@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Young Serif";
-  src: url("../fonts/young-serif-latin.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Orbitron";
+  src: url("../fonts/orbitron-latin-700.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -13,36 +13,92 @@
 }
 
 :root {
-  color-scheme: light;
-  --paper: #edf2eb;
-  --surface: #f9fbf7;
-  --ink: #1d291f;
-  --muted: #455a49;
-  --accent: #28583d;
-  --on-accent: #f9fbf7;
-  --rule: #bac7b9;
-  --display: "Young Serif", Georgia, serif;
+  color-scheme: dark;
+  --paper: #07060f;
+  --surface: #141325;
+  --screen: #0b0a14;
+  --ink: #f1f3ff;
+  --muted: #b9bbd2;
+  --accent: #65f4ff;
+  --pink: #ff77c8;
+  --pink-ink: #ffa0dc;
+  --on-accent: #07060f;
+  --rule: #494664;
+  --terminal-edge: #386172;
+  --amber: #ffd076;
+  --led-red: #ff8b93;
+  --led-green: #93f9ab;
+  --led-off: #30202f;
+  --clear: transparent;
+  --glow-cyan: #65f4ff39;
+  --horizon: #662c6236;
+  --sun-core: #a2477746;
+  --sun-rim: #68235b48;
+  --grid-ray: #65f4ff18;
+  --grid-line: #ff77c822;
+  --display: "Orbitron", Arial, sans-serif;
   --body: "Chivo", "Trebuchet MS", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    color-scheme: dark;
-    --paper: #141e17;
-    --surface: #1e2a21;
-    --ink: #eef5ed;
-    --muted: #bdcdbd;
-    --accent: #a5e6b6;
-    --on-accent: #141e17;
-    --rule: #455c49;
+    --paper: #0c0b17;
+    --surface: #19182a;
   }
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font: 1rem/1.6 var(--body);
+}
+
+body::before,
+body::after {
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  inset-block-start: 0;
+  block-size: 31rem;
+  background:
+    radial-gradient(circle closest-side, var(--sun-core), var(--sun-rim) 96%, var(--clear)) 84% 9rem / clamp(7rem, 18vw, 15rem) clamp(7rem, 18vw, 15rem) no-repeat,
+    radial-gradient(ellipse at 74% 54%, var(--horizon), var(--clear) 68%);
+}
+
+body::after {
+  inset-block-start: 17rem;
+  block-size: 11rem;
+  background:
+    linear-gradient(to bottom, var(--clear) 32%, var(--paper)),
+    conic-gradient(from 90deg at 70% 0%,
+      var(--clear) 0 15deg, var(--grid-ray) 15deg 15.35deg,
+      var(--clear) 15.35deg 30deg, var(--grid-ray) 30deg 30.35deg,
+      var(--clear) 30.35deg 45deg, var(--grid-ray) 45deg 45.35deg,
+      var(--clear) 45.35deg 60deg, var(--grid-ray) 60deg 60.35deg,
+      var(--clear) 60.35deg 75deg, var(--grid-ray) 75deg 75.35deg,
+      var(--clear) 75.35deg 90deg, var(--grid-ray) 90deg 90.35deg,
+      var(--clear) 90.35deg 105deg, var(--grid-ray) 105deg 105.35deg,
+      var(--clear) 105.35deg 120deg, var(--grid-ray) 120deg 120.35deg,
+      var(--clear) 120.35deg 135deg, var(--grid-ray) 135deg 135.35deg,
+      var(--clear) 135.35deg 150deg, var(--grid-ray) 150deg 150.35deg,
+      var(--clear) 150.35deg 165deg, var(--grid-ray) 165deg 165.35deg,
+      var(--clear) 165.35deg),
+    linear-gradient(to bottom,
+      var(--grid-line) 0 1px, var(--clear) 1px 5px,
+      var(--grid-line) 5px 6px, var(--clear) 6px 13px,
+      var(--grid-line) 13px 14px, var(--clear) 14px 25px,
+      var(--grid-line) 25px 26px, var(--clear) 26px 42px,
+      var(--grid-line) 42px 43px, var(--clear) 43px 67px,
+      var(--grid-ray) 67px 68px, var(--clear) 68px 106px,
+      var(--grid-ray) 106px 107px, var(--clear) 107px);
 }
 
 a {
@@ -52,6 +108,7 @@ a {
 }
 
 a:hover {
+  color: var(--pink-ink);
   text-decoration-thickness: .14em;
 }
 
@@ -91,13 +148,18 @@ a:hover {
 .detail h1,
 .detail h2 {
   margin: 0;
-  font: 400 clamp(2.5rem, 6vw, 4.5rem)/1.1 var(--display);
-  letter-spacing: -.03em;
+  font: 700 clamp(2.1rem, 5.6vw, 4rem)/1.15 var(--display);
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
 
+.detail header {
+  border-block-end: 1px solid var(--terminal-edge);
+  padding-block-end: .75rem;
+}
+
 .detail h2 {
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
 }
 
 .detail p {
@@ -109,4 +171,11 @@ a:hover {
   align-items: center;
   min-height: 44px;
   min-width: 44px;
+}
+
+@media (forced-colors: active) {
+  body::before,
+  body::after {
+    display: none;
+  }
 }

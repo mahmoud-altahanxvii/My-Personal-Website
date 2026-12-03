@@ -1,79 +1,99 @@
 ---
 name: Mahmoud Altahan
-description: A personal portfolio for games, web experiments, and Hack Club work.
+description: A portfolio styled like a 1980s night-drive dashboard.
 colors:
-  paper-light: "#edf2eb"
-  surface-light: "#f9fbf7"
-  ink-light: "#1d291f"
-  muted-light: "#455a49"
-  accent-light: "#28583d"
-  on-accent-light: "#f9fbf7"
-  rule-light: "#bac7b9"
-  paper-dark: "#141e17"
-  surface-dark: "#1e2a21"
-  ink-dark: "#eef5ed"
-  muted-dark: "#bdcdbd"
-  accent-dark: "#a5e6b6"
-  on-accent-dark: "#141e17"
-  rule-dark: "#455c49"
+  paper: "#07060f"
+  paper-light-preference: "#0c0b17"
+  surface: "#141325"
+  surface-light-preference: "#19182a"
+  screen: "#0b0a14"
+  ink: "#f1f3ff"
+  muted: "#b9bbd2"
+  link-and-focus: "#65f4ff"
+  pink-trim: "#ff77c8"
+  pink-text: "#ffa0dc"
+  rule: "#494664"
+  terminal-edge: "#386172"
+  circuit-amber: "#ffd076"
+  circuit-red: "#ff8b93"
+  circuit-green: "#93f9ab"
+  unlit-segment: "#30202f"
 typography:
   display:
-    fontFamily: "Young Serif, Georgia, serif"
-    fontSize: "clamp(2.8rem, 7.8vw, 5.9rem)"
-    fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "-0.03em"
+    fontFamily: "Orbitron, Arial, sans-serif"
+    fontSize: "clamp(2.05rem, 5.9vw, 4.55rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "Chivo, Trebuchet MS, sans-serif"
     fontSize: "1rem"
     lineHeight: 1.6
   section:
-    fontSize: "clamp(2rem, 4vw, 3.15rem)"
+    fontSize: "clamp(1.65rem, 3.6vw, 2.75rem)"
   project:
-    fontSize: "clamp(1.65rem, 3vw, 2.6rem)"
+    fontSize: "clamp(1.35rem, 2.7vw, 2.2rem)"
   detail-title:
-    fontSize: "clamp(2.5rem, 6vw, 4.5rem)"
+    fontSize: "clamp(2.1rem, 5.6vw, 4rem)"
   detail-section:
-    fontSize: "clamp(1.6rem, 3vw, 2.25rem)"
+    fontSize: "clamp(1.4rem, 3vw, 2.25rem)"
   introduction:
     fontSize: "clamp(1.0625rem, 2vw, 1.25rem)"
   site-name:
     fontSize: "1.125rem"
-  tag:
+  label:
+    fontSize: "0.8125rem"
+  tag-and-readout:
     fontSize: "0.875rem"
 rounded:
-  featured: "14px"
-  featured-image: "13px"
+  terminal: "14px"
+  terminal-image: "13px"
   tag: "999px"
 ---
 
 ## Overview
 
-The homepage puts the portfolio’s working projects up front. The first Shadow Swap level supplies the image and the green palette. The intro keeps Mahmoud’s casual voice and calls out his Daydream mentorship.
+Near-black navy, a receding grid, and a magenta horizon evoke a 1980s idea of the future. The homepage’s three-row time-circuit panel carries the dashboard look. Existing project screenshots and content retain their original roles.
 
 ## Colors
 
-CSS custom properties in `styles/accessibility.css` hold the palette. The browser’s color preference sets the theme. The paper color covers the page, the lighter or deeper surface holds the lead project panel, and quiet rules separate sections. A single green accent carries links, the headline period, selection, and focus outlines.
+The palette and translucent atmosphere colors live in CSS custom properties in `styles/accessibility.css`. Both system appearances use dark surfaces. The light-preference version raises the canvas and panel tones slightly. Cyan identifies links and keyboard focus. Hot pink provides trim and lighter pink marks small hover text and the Daydream mentor role. Amber, red, and green are reserved for the labeled clock rows and status details.
+
+WCAG contrast is checked against the brighter fallback terminal and a conservative background with the horizon, sun, and both grid strokes composited at maximum strength.
+
+| Color | Brighter terminal | Maximum ambient background |
+| --- | ---: | ---: |
+| Body text | 15.77:1 | 8.12:1 |
+| Muted text | 9.21:1 | 4.74:1 |
+| Cyan links and focus | 13.22:1 | 6.81:1 |
+| Pink hover and mentor text | 9.39:1 | 4.83:1 |
+
+The large hot-pink headline period reaches 3.73:1 against the maximum ambient background. On the clock screen, amber reaches 13.61:1, red 8.77:1, and green 15.34:1.
 
 ## Typography
 
-Young Serif gives headlines and project titles weight and character. Chivo handles descriptions, navigation, tags, and captions. Both are local Latin WOFF2 subsets with SIL Open Font Licenses and `font-display: swap`. Fluid title sizes use `clamp()`. Prose stays at or below 65 characters in width where space permits.
+Orbitron 700 sets headings and the panel title. Chivo sets reading copy, labels, and navigation. Both are self-hosted Latin WOFF2 subsets with `font-display: swap` and SIL Open Font Licenses. Seven-segment shapes in the live display are drawn in CSS. Text remains available to assistive technology and in forced-colors mode.
 
 ## Layout
 
-The homepage is at most 70rem wide. Shadow Swap uses a split screenshot and description, followed by two project entries and a compact events list. At 68rem and above, the intro puts the headline and supporting copy side by side. At 43rem and below, the lead project and events collapse to one column. At 34rem and below, the two web toy entries stack. Detail pages use a narrower 43rem reading width.
+The homepage keeps its 70rem content width and current section order. At 68rem the intro becomes a two-column header with the time circuits beneath it. The featured project and events return to one column at 43rem. The project pair stacks at 34rem, as do the time-circuit labels and values. The project details retain their 43rem reading width.
+
+## Elevation & Depth
+
+The static ambient sky and perspective grid sit behind the page. Terminals use a restrained cyan box shadow that brightens on focus or hover.
 
 ## Shapes
 
-A 14px radius frames the featured project. The screenshot uses a 13px inner radius to account for the frame’s 1px border. Small informational tags use a pill outline. Horizontal rules separate other entries.
+The 14px terminal radius and 13px inset image radius match across the project cards. Thin separators divide the clock’s three readouts inside one frame. Small informational tags retain their pill outlines.
 
 ## Components
 
-Project titles are the links. Tags name tools, genres, or events. Action and navigation links offer a 44px target. A 3px accent outline marks keyboard focus. Project links animate their underline offset for 160ms only when users allow motion.
+- The three time-circuit labels identify destination, present, and last departure without relying on LED colors. The two unset times show TODOs. Present time shows the visitor’s local date and time, with second updates only when motion is allowed. The fallback is readable text.
+- Project title links stay underlined and show a 3px cyan focus ring. Hover and focus add a 2px lift with a 160ms transition only when motion is allowed. Focus and hover still change the border and glow with reduced motion.
+- Event rows use the same terminal treatment. The Daydream volunteer and mentoring status stands out in green.
 
 ## Do's and Don'ts
 
-- Use actual project imagery and keep its aspect ratio.
-- Keep short descriptions specific to what each project does.
-- Let individual links and tags communicate their purpose without explanatory labels.
-- Keep unknown dates and role details in clearly marked source TODOs until Mahmoud can confirm them.
+- Use the existing project imagery and keep atmosphere in CSS.
+- Keep text on opaque terminal surfaces where possible. Use the lighter pink for small text over the horizon.
+- Keep the grid static and reserve color changes for interaction or the live clock.

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T22:55:41.381Z",
+  "generatedAt": "2026-12-03T00:13:37.9701048Z",
   "title": "Design System: Mahmoud Altahan",
   "extensions": {
     "motion": [
       {
-        "name": "project underline",
+        "name": "terminal lift and link cue",
         "value": "160ms ease-out",
-        "purpose": "Moves the underline on hover or keyboard focus when reduced motion is off."
+        "purpose": "Moves focused or hovered cards 2px and adjusts the title link underline when motion is allowed."
       }
     ],
     "breakpoints": [
       {
-        "name": "stack project pair",
+        "name": "stack project pair and clock rows",
         "value": "34rem"
       },
       {
@@ -26,7 +26,7 @@
     ]
   },
   "narrative": {
-    "northStar": "Lead with working projects",
-    "overview": "The first Shadow Swap level supplies the image and the green palette. Young Serif headings and Mahmoud’s casual copy frame the project descriptions and Hack Club notes."
+    "northStar": "A 1980s night-drive dashboard",
+    "overview": "The portfolio uses a static perspective horizon, terminal-style project cards, and an original three-row CSS time-circuit display."
   }
 }
