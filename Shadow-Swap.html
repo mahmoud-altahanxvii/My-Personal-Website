@@ -5,8 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shadow Swap — Mahmoud Altahan</title>
     <meta name="description" content="Shadow Swap is a pixel-art platformer made with Godot. See screenshots and play it on itch.io.">
+    <script>
+      (() => {
+        const root = document.documentElement;
+        try {
+          if (localStorage.getItem("portfolio-theme") === "classic") root.dataset.theme = "classic";
+        } catch {}
+        root.dataset.themeReady = "";
+        const font = document.createElement("link");
+        font.rel = "preload";
+        font.as = "font";
+        font.type = "font/woff2";
+        font.crossOrigin = "anonymous";
+        font.href = root.dataset.theme === "classic"
+          ? "fonts/young-serif-latin.woff2"
+          : "fonts/orbitron-latin-700.woff2";
+        document.head.append(font);
+      })();
+    </script>
+    <script type="module" src="scripts/theme.js"></script>
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="preload" as="font" type="font/woff2" href="fonts/orbitron-latin-700.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="fonts/chivo-latin.woff2" crossorigin>
     <link rel="stylesheet" href="styles/Shadow.css">
     <link rel="icon" type="image/svg+xml" href="Imgs/logo (3).svg">
@@ -23,6 +41,11 @@
     <main id="main" class="detail" tabindex="-1">
       <header>
         <nav aria-label="Portfolio"><a class="action" href="index.html">Back to home</a></nav>
+        <button class="theme-switch" type="button" role="switch" aria-checked="true"
+                aria-label="Switch theme" aria-describedby="current-theme" hidden>
+          <span class="theme-switch-icon" aria-hidden="true"></span>
+          <span id="current-theme">Futuristic</span>
+        </button>
         <h1>Shadow Swap</h1>
       </header>
 
