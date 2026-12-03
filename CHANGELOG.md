@@ -3,14 +3,14 @@
 ## Retro-futuristic restyle
 
 - Restyled the homepage and project detail chrome with navy surfaces, cyan links and focus rings, pink trim, and a static CSS perspective horizon. The existing layout, copy, project imagery, and URLs are preserved.
-- Added an original three-row time-circuit panel to the homepage. Present Time shows the visitor’s local clock. Destination and Last Time Departed have visible TODOs. With JavaScript disabled the clock displays a plain fallback. Reduced motion uses minute updates and keeps cards stationary.
+- Removed the time-circuit panel and its clock script from the homepage.
 - Added a 6.5 kB self-hosted Orbitron Latin subset and kept Chivo for body text. Both faces preload and use `font-display: swap`.
 - Gave project cards a brighter border on hover and keyboard focus, and highlighted Daydream’s Godot mentor role in the intro and events list.
 - Scoped the Impeccable glow exception to the homepage for the requested terminal lighting.
 
 ### Verification
 
-Mobile Lighthouse 12.8.2 compared the restyle with `fc1c99e` on the same local server configuration. Both runs used Chrome with `--disable-gpu` after default headless runs showed intermittent GPU stalls.
+Mobile Lighthouse 12.8.2 compared the initial restyle with `fc1c99e` on the same local server configuration. Both runs used Chrome with `--disable-gpu` after default headless runs showed intermittent GPU stalls.
 
 | Page | Performance before → after | Accessibility before → after | Final CLS |
 | --- | ---: | ---: | ---: |

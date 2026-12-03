@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T00:13:37.9701048Z",
+  "generatedAt": "2026-12-03T02:00:53.381066+00:00",
   "title": "Design System: Mahmoud Altahan",
   "extensions": {
     "motion": [
@@ -12,7 +12,7 @@
     ],
     "breakpoints": [
       {
-        "name": "stack project pair and clock rows",
+        "name": "stack project pair",
         "value": "34rem"
       },
       {
@@ -27,6 +27,6 @@
   },
   "narrative": {
     "northStar": "A 1980s night-drive dashboard",
-    "overview": "The portfolio uses a static perspective horizon, terminal-style project cards, and an original three-row CSS time-circuit display."
+    "overview": "The portfolio uses a static perspective horizon and terminal-style project cards."
   }
 }

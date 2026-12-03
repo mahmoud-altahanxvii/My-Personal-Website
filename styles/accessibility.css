@@ -16,7 +16,6 @@
   color-scheme: dark;
   --paper: #07060f;
   --surface: #141325;
-  --screen: #0b0a14;
   --ink: #f1f3ff;
   --muted: #b9bbd2;
   --accent: #65f4ff;
@@ -25,10 +24,7 @@
   --on-accent: #07060f;
   --rule: #494664;
   --terminal-edge: #386172;
-  --amber: #ffd076;
-  --led-red: #ff8b93;
   --led-green: #93f9ab;
-  --led-off: #30202f;
   --clear: transparent;
   --glow-cyan: #65f4ff39;
   --horizon: #662c6236;
