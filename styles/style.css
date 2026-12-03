@@ -78,7 +78,7 @@
   --led-green: #93f9ab;
   --clear: transparent;
   --glow-cyan: #65f4ff39;
-  --horizon: #662c6236;
+  --horizon: #662c622b;
   --sun-core: #a2477746;
   --sun-rim: #68235b48;
   --grid-ray: #65f4ff18;
@@ -411,6 +411,164 @@ a:hover {
     .project-pair {
       grid-template-columns: minmax(0, 1fr);
       gap: .5rem;
+    }
+  }
+}
+
+/* Futuristic is a skin over the shared layout. */
+.scene {
+  display: none;
+}
+
+[data-theme="futuristic"] {
+  --sun-glow: #a2477710;
+
+  body {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .scene {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    display: block;
+    block-size: 31rem;
+    overflow: clip;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 74% 54%, var(--horizon), var(--clear) 68%);
+  }
+
+  .scene-sun {
+    position: absolute;
+    inset-block-start: 9rem;
+    inset-inline-end: 16%;
+    inline-size: clamp(7rem, 18vw, 15rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--sun-core), var(--sun-rim) 96%, var(--clear));
+    box-shadow: 0 0 1.25rem var(--sun-glow);
+  }
+
+  .scene-grid {
+    position: absolute;
+    inset: 17rem 0 auto;
+    block-size: 11rem;
+    background:
+      linear-gradient(to bottom, var(--clear) 32%, var(--paper)),
+      conic-gradient(from 90deg at 70% 0%,
+        var(--clear) 0 15deg, var(--grid-ray) 15deg 15.35deg,
+        var(--clear) 15.35deg 30deg, var(--grid-ray) 30deg 30.35deg,
+        var(--clear) 30.35deg 45deg, var(--grid-ray) 45deg 45.35deg,
+        var(--clear) 45.35deg 60deg, var(--grid-ray) 60deg 60.35deg,
+        var(--clear) 60.35deg 75deg, var(--grid-ray) 75deg 75.35deg,
+        var(--clear) 75.35deg 90deg, var(--grid-ray) 90deg 90.35deg,
+        var(--clear) 90.35deg 105deg, var(--grid-ray) 105deg 105.35deg,
+        var(--clear) 105.35deg 120deg, var(--grid-ray) 120deg 120.35deg,
+        var(--clear) 120.35deg 135deg, var(--grid-ray) 135deg 135.35deg,
+        var(--clear) 135.35deg 150deg, var(--grid-ray) 150deg 150.35deg,
+        var(--clear) 150.35deg 165deg, var(--grid-ray) 165deg 165.35deg,
+        var(--clear) 165.35deg),
+      linear-gradient(to bottom,
+        var(--grid-line) 0 1px, var(--clear) 1px 5px,
+        var(--grid-line) 5px 6px, var(--clear) 6px 13px,
+        var(--grid-line) 13px 14px, var(--clear) 14px 25px,
+        var(--grid-line) 25px 26px, var(--clear) 26px 42px,
+        var(--grid-line) 42px 43px, var(--clear) 43px 67px,
+        var(--grid-ray) 67px 68px, var(--clear) 68px 106px,
+        var(--grid-ray) 106px 107px, var(--clear) 107px);
+  }
+
+  a:hover,
+  .mentor-note strong {
+    color: var(--pink-ink);
+  }
+
+  .accent {
+    color: var(--pink);
+  }
+
+  .detail header {
+    border-block-end: 1px solid var(--terminal-edge);
+    padding-block-end: .75rem;
+  }
+
+  .site-header {
+    border-color: var(--terminal-edge);
+  }
+
+  .site-header a {
+    text-decoration: underline;
+  }
+
+  .project {
+    border: 1px solid var(--terminal-edge);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 5px 14px -7px var(--glow-cyan);
+  }
+
+  .project:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 5px 15px -4px var(--glow-cyan);
+  }
+
+  @media (hover: hover) {
+    .project:hover {
+      border-color: var(--accent);
+      box-shadow: 0 5px 15px -4px var(--glow-cyan);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project {
+      transition: transform 160ms ease-out;
+    }
+
+    .project:focus-within {
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .project-pair article {
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .tags li {
+    border-color: var(--terminal-edge);
+    color: var(--muted);
+  }
+
+  .events li {
+    padding-inline: .8rem;
+    background: var(--surface);
+  }
+
+  .events li:first-child {
+    border-block-start: 1px solid var(--terminal-edge);
+  }
+
+  .events span {
+    color: var(--muted);
+  }
+
+  .events li:first-child span {
+    color: var(--led-green);
+  }
+
+  .gallery img {
+    outline: 1px solid var(--terminal-edge);
+  }
+
+  @media (forced-colors: active) {
+    .scene {
+      display: none;
     }
   }
 }
