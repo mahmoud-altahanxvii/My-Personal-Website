@@ -655,3 +655,31 @@ a:hover {
     box-sizing: border-box;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="futuristic"] .scene {
+    .scene-sun {
+      transform: translate3d(var(--px, 0px), calc(var(--py, 0px) + var(--scroll, 0px) * .3), 0);
+    }
+
+    .scene-grid {
+      transform: translate3d(calc(var(--px, 0px) * .6), calc(var(--py, 0px) * .6 + var(--scroll, 0px) * .22), 0);
+    }
+  }
+
+  [data-theme="futuristic"] .scene[data-running] .scene-sun {
+    will-change: transform;
+    animation: sun-breathe 10s ease-in-out infinite;
+  }
+}
+
+@keyframes sun-breathe {
+  0%, 100% {
+    transform: translate3d(var(--px, 0px), calc(var(--py, 0px) + var(--scroll, 0px) * .3), 0);
+    opacity: .91;
+  }
+  50% {
+    transform: translate3d(var(--px, 0px), calc(var(--py, 0px) + var(--scroll, 0px) * .3 - 5px), 0);
+    opacity: 1;
+  }
+}
