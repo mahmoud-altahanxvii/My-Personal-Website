@@ -1,13 +1,18 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T02:00:53.381066+00:00",
+  "generatedAt": "2026-12-03T02:28:50.5806806Z",
   "title": "Design System: Mahmoud Altahan",
   "extensions": {
     "motion": [
       {
-        "name": "terminal lift and link cue",
-        "value": "160ms ease-out",
-        "purpose": "Moves focused or hovered cards 2px and adjusts the title link underline when motion is allowed."
+        "name": "theme trim",
+        "value": "240ms ease",
+        "purpose": "Transitions decorative rule colors on a theme change."
+      },
+      {
+        "name": "sun breathing",
+        "value": "10s ease-in-out",
+        "purpose": "Moves the Futuristic sun gently while the hero is visible and motion is allowed."
       }
     ],
     "breakpoints": [
@@ -26,7 +31,7 @@
     ]
   },
   "narrative": {
-    "northStar": "A 1980s night-drive dashboard",
-    "overview": "The portfolio uses a static perspective horizon and terminal-style project cards."
+    "northStar": "Classic green portfolio and 1980s night-drive dashboard",
+    "overview": "The same portfolio can use its original Classic appearance or the Futuristic horizon and terminal treatment."
   }
 }

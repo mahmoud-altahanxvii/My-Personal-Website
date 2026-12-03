@@ -1,0 +1,13 @@
+[data-theme="futuristic"] .project {
+  box-shadow: 0 5px 14px -7px var(--glow-cyan);
+}
+
+[data-theme="futuristic"] .project:focus-within {
+  box-shadow: 0 5px 15px -4px var(--glow-cyan);
+}
+
+@media (hover: hover) {
+  [data-theme="futuristic"] .project:hover {
+    box-shadow: 0 5px 15px -4px var(--glow-cyan);
+  }
+}
